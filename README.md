@@ -2,6 +2,15 @@
 
 命令助手是一款用于辅助玩家输入 Minecraft（基岩版）命令的工具，基于 Rhino（Android）引擎的脚本。该项目包含三个主要部分：命令助手核心代码、命令助手 Android 应用以及命令助手构建工具。
 
+## 0.4.0 新特性
+
+- **命令库更新至基岩版 26.70 / 26.71（至深寒意）**：补全 `packstack`、`permission`（`ops`）、`party` 等新指令及 26.x 新语法，同步方块 / 物品 / 实体 / 附魔效果 / 游戏规则 / 方块状态等 ID 表。
+- **命令版本模式**：在 `设置 → 智能补全 → 命令版本模式` 中按游戏版本切换指令模式（自动 / 26.70 · 至深寒意 / 1.21 · 棘巧试炼），切换后立即生效。
+- **AI 助手（DeepSeek）**：自然语言生成指令、命令报错纠错、需求不明确时反问澄清；支持一键填入输入框。在 `设置 → AI 助手` 中填写 DeepSeek API Key 即可使用。
+- 输入栏新增 `AI` 入口，主菜单与 `/help` 菜单同步加入 AI 助手入口（可在 AI 设置中隐藏输入栏按钮）。
+
+> 详细说明见 [docs/version-mode-and-ai.md](docs/version-mode-and-ai.md)；预构建安装包见 [release/README.md](release/README.md)。
+
 ## 项目状态
 
 **更新说明**：虽然原项目目前暂停更新，但作者[ProjectXero](https://github.com/XeroAlpha)并**未宣布完全停止维护**。我们期待作者未来可能的更新，并鼓励社区参与，以确保项目的持续运行和改进。
@@ -30,6 +39,8 @@
     - 主要来源 [XeroAlpha/caidlist](https://github.com/XeroAlpha/caidlist)，遵循 MIT 许可证。  
     再次感谢原作者 [ProjectXero](https://github.com/XeroAlpha) 提供的开源工具链与数据支持！
   
+  - **26.x 命令数据快照**：`ca/tools/chelper/beta-26.70.26/` 来自 [Yancey2023/CHelper](https://github.com/Yancey2023/CHelper) 的 `CHelper-Resource/resources/beta/vanilla`（版本 1.26.70.26，GPL-3.0），用于生成本仓库 26.70 内置命令库与方块状态补全，详见该目录下的 `README.md`。
+  
   - CHelper
     - 0.3.0 起集成了 [CHelper-Core](https://github.com/Yancey2023/CHelper-Core) 的命令解析内核（在 设置 → 智能补全 → 命令引擎 中启用），提供更严格的语法检查与错误定位；命令库资源（cpack）同样来自该项目。
     - 早期版本还参考过其**补全机制**与**方块状态**等复杂 ID 数据。如果你觉得 *命令助手 Reforged* 不好用，欢迎试试 CHelper 本体。
@@ -40,6 +51,27 @@
 - **悬浮窗与系统设置权限兼容**  
   集成 [czy1121/settingscompat](https://github.com/czy1121/settingscompat)（Apache-2.0 许可证）。
   
+## 测试与数据更新工具
+
+`ca/tools/` 下提供命令库的生成、校验与测试脚本（纯 Node.js，不依赖 Android 环境）：
+
+```bash
+cd ca
+npm test                         # 57 个单元测试（AI 协议/解析、版本模式、CHelper 转换、命令库校验）
+npm run test:library             # 校验生成的命令库结构是否合法
+npm run library:build            # 从 CHelper 数据快照重新生成命令库（26.70）与方块状态包
+```
+
+| 文件 | 说明 |
+| --- | --- |
+| `tools/build-library-26.mjs` | 合并 CHelper 数据与 1.21 手写库，生成 `builtinLibrarys/default.json`（26.70）并维护 `versions/1.21.json` 快照 |
+| `tools/build-states-26.mjs` | 为 26.x 新方块补全 `states.json` 的方块状态分组 |
+| `tools/validate-library.mjs` | 命令库结构校验（参数类型 / 枚举引用 / 子命令引用等） |
+| `tools/lib/chelper-to-ca.mjs` | CHelper 语法 → 命令助手命令定义的转换库 |
+| `tools/tests/` | 单元测试（Node 内置 test runner） |
+
+> 更新到更新的游戏版本时：把新版本的 CHelper `command/`、`id/` 数据放进 `tools/chelper/<版本>/`，按需调整 `build-library-26.mjs` 顶部的路径常量后重新运行即可。详见 [docs/version-mode-and-ai.md](docs/version-mode-and-ai.md) 的「命令库更新流程」一节。
+
 ## 安装与使用
 
 > 适用于 **Windows / macOS / Linux**，以下步骤均已在 **JDK 11** 与 **Node.js 16** 环境的**Windows 10/11**验证通过。
