@@ -6,7 +6,17 @@ if (variables.buildConfig.variants == "release") {
 	};
 }
 */
-CA.Library.inner["default"] = Loader.fromFile("builtinLibrarys/default.json");
+// —— 命令版本模式：内置多版本命令库 ——
+// default.json 为最新（26.70 / 至深寒意）命令库；versions/1.21.json 为 1.21 经典库快照。
+// 实际加载哪一个由 CA.Library.applyVersionMode() 按设置里的「命令版本模式」决定，
+// 切换时只需替换 inner["default"] 的指向并重新 initLibrary。
+CA.Library.versionPacks = {
+	"26.70": Loader.fromFile("builtinLibrarys/default.json"),
+	"1.21": Loader.fromFile("builtinLibrarys/versions/1.21.json")
+};
+// 版本模式的展示顺序（新 → 旧）
+CA.Library.versionPackOrder = ["26.70", "1.21"];
+CA.Library.inner["default"] = CA.Library.versionPacks["26.70"];
 CA.Library.inner["basicedu"] = Loader.fromFile("builtinLibrarys/basicedu.json");
 CA.Library.inner["states"] = Loader.fromFile("builtinLibrarys/states.json");
 CA.Library.inner["JSONSchema"] = Loader.fromFile("builtinLibrarys/JSONSchema.json");

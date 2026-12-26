@@ -1659,6 +1659,9 @@
             this.hasSlash = true;
             this.strParam = "";
             this.output = {
+                "AI 助手": function () {
+                    CA.AI.show();
+                },
                 "设置": function () {
                     CA.showSettings();
                 },

@@ -213,6 +213,7 @@ MapScript.loadModule("CA", {
 				iconAlpha: 0,
 				tipsRead: 0,
 				iiMode: -1,
+				commandVersionMode: "auto",
 				libraryAutoUpdate: 1,
 				securityLevel: 1,
 				enabledLibrarys: this.Library.recommended,
@@ -585,6 +586,12 @@ MapScript.loadModule("CA", {
 			try {
 				if (!self.main) {
 					self.cmdEdit = [{
+						text: "AI 助手（DeepSeek）",
+						description: "生成指令、纠错、答疑",
+						onclick: function (v) {
+							try { CA.AI.show(); } catch (e) { erp(e); }
+						}
+					}, {
 						text: "插入……",
 						onclick: function (v) {
 							Common.showOperateDialog(self.insertDialog);
@@ -926,6 +933,22 @@ MapScript.loadModule("CA", {
 						}
 					}));
 					self.bar.addView(self.add);
+
+					// AI 助手入口（可在 设置 → AI 助手 中隐藏）
+					self.ai = new G.TextView(ctx);
+					self.ai.setLayoutParams(new G.LinearLayout.LayoutParams(-2, -1));
+					self.ai.setText("AI");
+					self.ai.setGravity(G.Gravity.CENTER);
+					self.ai.setPadding(8 * G.dp, 10 * G.dp, 8 * G.dp, 10 * G.dp);
+					if (CA.settings.aiShowEntry === false) self.ai.setVisibility(G.View.GONE);
+					Common.applyStyle(self.ai, "button_reactive_auto", 2);
+					self.ai.setOnClickListener(new G.View.OnClickListener({
+						onClick: function (v) {
+							try { CA.AI.show(); } catch (e) { erp(e); }
+						}
+					}));
+					self.bar.addView(self.ai);
+					CA.aiBtn = self.ai;
 
 					CA.cmd = new G.EditText(ctx);
 					CA.cmd.setLayoutParams(new G.LinearLayout.LayoutParams(-1, -1, 1.0));
@@ -2997,6 +3020,84 @@ MapScript.loadModule("CA", {
 			}
 		},
 
+	/** 打开 AI 助手设置页（Settings → AI 助手 的同款入口） */
+	showAISettings: function () {
+		try {
+			Common.showSettings("AI 助手", CA.AI.getSettingItems(), function () {
+				CA.trySave();
+			});
+		} catch (e) { erp(e); }
+	},
+	/**
+	 * 切换命令版本模式（多版本命令库）。
+	 * @param {"auto"|"1.21"|"26.70"} mode
+	 */
+	setCommandVersionMode: function (mode) {
+		CA.settings.commandVersionMode = mode || "auto";
+		CA.trySave();
+		CA._chelperKey = null;
+		if (CA.Library.loadingStatus) {
+			Common.toast("命令库正在加载中，请稍候再试");
+			return;
+		}
+		var loading = CA.Library.initLibrary(function () {
+			try {
+				var meta = CA.Library.versionPackInfo();
+				Common.toast("命令版本模式：" + meta.id + (meta.shortName ? " · " + meta.shortName : "") + (meta.auto ? "（自动）" : ""));
+				CA.refreshAfterLibraryChange();
+			} catch (e) { erp(e) }
+		});
+		if (!loading) Common.toast("命令库正在加载中，请稍候再试");
+	},
+	/**
+	 * 命令库内容变化（切换版本模式等）后，重新解析当前输入并刷新补全/高亮
+	 */
+	refreshAfterLibraryChange: function () {
+		try {
+			if (!CA.cmd) return;
+			var s = String(CA.cmd.getText()), cursor = CA.cmd.getSelectionStart();
+			if (!s) return;
+			if (CA.settings.commandEngine === "chelper") {
+				CA.updateCHelperSuggest(s, cursor);
+			} else if (CA.settings.iiMode == 2 || CA.settings.iiMode == 3) {
+				CA.IntelliSense.proc(s, cursor);
+			}
+		} catch (e) { erp(e) }
+	},
+	/**
+	 * 命令版本模式选择器：自动 / 内置版本库 / 自定义拓展包
+	 */
+	showCommandVersionChooser: function (fset) {
+		var list = [{
+			text: "自动（跟随游戏版本）",
+			description: "根据检测到的游戏版本自动选择命令库；无法识别时使用最新版本。当前识别为："
+				+ (CA.Library.getGameVersionString() || "未知") + " → " + CA.Library.resolveVersionMode(),
+			onclick: function () {
+				CA.setCommandVersionMode("auto");
+				if (fset) fset();
+			}
+		}];
+		CA.Library.versionPackList().forEach(function (e) {
+			list.push({
+				text: e.id + " · " + (e.shortName || e.name),
+				description: (e.description || "") + (e.updatedAt ? "（更新于 " + e.updatedAt + "）" : ""),
+				onclick: function () {
+					CA.setCommandVersionMode(e.id);
+					if (fset) fset();
+				}
+			});
+		});
+		list.push({
+			text: "自定义命令库（拓展包）…",
+			description: "通过拓展包追加或覆盖命令，实现自己的指令模式",
+			onclick: function () {
+				CA.showLibraryMan(function () {
+					if (fset) fset();
+				});
+			}
+		});
+		Common.showOperateDialog(list);
+	},
 	showSettings: function self() {
 		G.ui(function () {
 			try {
@@ -3028,10 +3129,17 @@ MapScript.loadModule("CA", {
 						}
 					}, {
 						name: "智能补全",
-						description: "智能模式、拓展包管理、粘贴模式",
+						description: "命令版本模式、智能模式、拓展包管理、粘贴模式",
 						type: "custom",
 						onclick: function (fset) {
 							Common.showSettings("智能补全", self.intellisense);
+						}
+					}, {
+						name: "AI 助手",
+						description: "DeepSeek API、生成指令、报错纠错",
+						type: "custom",
+						onclick: function (fset) {
+							CA.showAISettings();
 						}
 					}, {
 						name: "用户数据",
@@ -3574,6 +3682,16 @@ MapScript.loadModule("CA", {
 									}
 								}
 							}]);
+						}
+					}, {
+						name: "命令版本模式",
+						description: "按 Minecraft 版本切换指令模式（补全与校验所用的命令库）；自动模式跟随检测到的游戏版本",
+						type: "custom",
+						get: function () {
+							return CA.Library.versionModeName();
+						},
+						onclick: function (fset) {
+							CA.showCommandVersionChooser(fset);
 						}
 					}, {
 						name: "内核版本",
@@ -8020,4 +8138,5 @@ MapScript.loadModule("CA", {
 	Library: Loader.fromFile("CA.Library.js"),
 	IntelliSense: Loader.fromFile("CA.IntelliSense.js"),
 	Assist: Loader.fromFile("CA.Assist.js"),
+	AI: Loader.fromFile("CA.AI.js"),
 });

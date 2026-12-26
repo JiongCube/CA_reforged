@@ -1,11 +1,11 @@
 {
     "name": "方块状态包",
     "author": "南鸢晨星 & CHelper",
-    "description": "感谢同为命令助手的CHelper开源了方块状态，本包进行了转换格式和补充。\n编译时间：2025-08-30 10:44:08",
+    "description": "感谢同为命令助手的CHelper开源了方块状态，本包进行了转换格式和补充。\n同步至基岩版 26.70 / 26.71（至深寒意），新增方块状态由 CHelper 1.26.70.26 数据补全。\n编译时间：2026-12-26",
     "uuid": "4145a166-7f9e-4ee6-969e-b3b0582ee94f",
     "require": [],
     "version": [
-        1,
+        2,
         0,
         0
     ],
@@ -26,7 +26,8 @@
                     "spruce_button",
                     "stone_button",
                     "warped_button",
-                    "wooden_button"
+                    "wooden_button",
+                    "poplar_button"
                 ],
                 "schema": {
                     "\"button_pressed_bit\"": {
@@ -265,7 +266,8 @@
                     "oak_hanging_sign",
                     "pale_oak_hanging_sign",
                     "spruce_hanging_sign",
-                    "warped_hanging_sign"
+                    "warped_hanging_sign",
+                    "poplar_hanging_sign"
                 ],
                 "schema": {
                     "\"attached_bit\"": {
@@ -397,7 +399,8 @@
                     "spruce_pressure_plate",
                     "stone_pressure_plate",
                     "warped_pressure_plate",
-                    "wooden_pressure_plate"
+                    "wooden_pressure_plate",
+                    "poplar_pressure_plate"
                 ],
                 "schema": {
                     "\"redstone_signal\"": {
@@ -553,7 +556,8 @@
                     "spruce_standing_sign",
                     "standing_banner",
                     "standing_sign",
-                    "warped_standing_sign"
+                    "warped_standing_sign",
+                    "poplar_standing_sign"
                 ],
                 "schema": {
                     "\"ground_sign_direction\"": {
@@ -602,7 +606,8 @@
                     "waxed_exposed_copper_trapdoor",
                     "waxed_oxidized_copper_trapdoor",
                     "waxed_weathered_copper_trapdoor",
-                    "weathered_copper_trapdoor"
+                    "weathered_copper_trapdoor",
+                    "poplar_trapdoor"
                 ],
                 "schema": {
                     "\"direction\"": {
@@ -676,7 +681,8 @@
                     "white_glazed_terracotta",
                     "wither_skeleton_skull",
                     "yellow_glazed_terracotta",
-                    "zombie_head"
+                    "zombie_head",
+                    "poplar_wall_sign"
                 ],
                 "schema": {
                     "\"facing_direction\"": {
@@ -1262,7 +1268,10 @@
                     "azalea_leaves_flowered",
                     "cherry_leaves",
                     "mangrove_leaves",
-                    "pale_oak_leaves"
+                    "pale_oak_leaves",
+                    "orange_poplar_leaves",
+                    "red_poplar_leaves",
+                    "yellow_poplar_leaves"
                 ],
                 "schema": {
                     "\"persistent_bit\"": {
@@ -1352,7 +1361,21 @@
                     "stripped_warped_stem",
                     "verdant_froglight",
                     "warped_hyphae",
-                    "warped_stem"
+                    "warped_stem",
+                    "calcite_pillar",
+                    "copper_chain",
+                    "exposed_copper_chain",
+                    "iron_chain",
+                    "oxidized_copper_chain",
+                    "poplar_log",
+                    "poplar_wood",
+                    "stripped_poplar_log",
+                    "stripped_poplar_wood",
+                    "waxed_copper_chain",
+                    "waxed_exposed_copper_chain",
+                    "waxed_oxidized_copper_chain",
+                    "waxed_weathered_copper_chain",
+                    "weathered_copper_chain"
                 ],
                 "schema": {
                     "\"pillar_axis\"": {
@@ -1436,7 +1459,8 @@
                 "context": [
                     "bamboo_sapling",
                     "cherry_sapling",
-                    "pale_oak_sapling"
+                    "pale_oak_sapling",
+                    "poplar_sapling"
                 ],
                 "schema": {
                     "\"age_bit\"": {
@@ -1967,7 +1991,18 @@
                     "polished_tuff_wall",
                     "resin_brick_wall",
                     "tuff_brick_wall",
-                    "tuff_wall"
+                    "tuff_wall",
+                    "calcite_wall",
+                    "cinnabar_brick_wall",
+                    "cinnabar_wall",
+                    "packed_ice_brick_wall",
+                    "polished_calcite_brick_wall",
+                    "polished_calcite_wall",
+                    "polished_cinnabar_wall",
+                    "polished_sulfur_wall",
+                    "snow_brick_wall",
+                    "sulfur_brick_wall",
+                    "sulfur_wall"
                 ],
                 "schema": {
                     "\"wall_connection_type_east\"": {
@@ -2340,7 +2375,8 @@
                     "frosted_ice",
                     "nether_wart",
                     "reeds",
-                    "soul_fire"
+                    "soul_fire",
+                    "brittle_ice"
                 ],
                 "schema": {
                     "\"age\"": {
@@ -3510,7 +3546,15 @@
             {
                 "context": [
                     "lantern",
-                    "soul_lantern"
+                    "soul_lantern",
+                    "copper_lantern",
+                    "exposed_copper_lantern",
+                    "oxidized_copper_lantern",
+                    "waxed_copper_lantern",
+                    "waxed_exposed_copper_lantern",
+                    "waxed_oxidized_copper_lantern",
+                    "waxed_weathered_copper_lantern",
+                    "weathered_copper_lantern"
                 ],
                 "schema": {
                     "\"hanging\"": {
@@ -3558,7 +3602,8 @@
             {
                 "context": [
                     "leaf_litter",
-                    "wildflowers"
+                    "wildflowers",
+                    "shelf_mushroom"
                 ],
                 "schema": {
                     "\"growth\"": {
@@ -3697,7 +3742,14 @@
             },
             {
                 "context": [
-                    "lightning_rod"
+                    "lightning_rod",
+                    "exposed_lightning_rod",
+                    "oxidized_lightning_rod",
+                    "waxed_exposed_lightning_rod",
+                    "waxed_lightning_rod",
+                    "waxed_oxidized_lightning_rod",
+                    "waxed_weathered_lightning_rod",
+                    "weathered_lightning_rod"
                 ],
                 "schema": {
                     "\"facing_direction\"": {
@@ -3898,7 +3950,58 @@
                     "tuff_brick_double_slab",
                     "tuff_brick_slab",
                     "tuff_double_slab",
-                    "tuff_slab"
+                    "tuff_slab",
+                    "black_concrete_slab",
+                    "black_wool_slab",
+                    "blue_concrete_slab",
+                    "blue_wool_slab",
+                    "brown_concrete_slab",
+                    "brown_wool_slab",
+                    "calcite_slab",
+                    "cinnabar_brick_double_slab",
+                    "cinnabar_brick_slab",
+                    "cinnabar_double_slab",
+                    "cinnabar_slab",
+                    "cyan_concrete_slab",
+                    "cyan_wool_slab",
+                    "gray_concrete_slab",
+                    "gray_wool_slab",
+                    "green_concrete_slab",
+                    "green_wool_slab",
+                    "light_blue_concrete_slab",
+                    "light_blue_wool_slab",
+                    "light_gray_concrete_slab",
+                    "light_gray_wool_slab",
+                    "lime_concrete_slab",
+                    "lime_wool_slab",
+                    "magenta_concrete_slab",
+                    "magenta_wool_slab",
+                    "orange_concrete_slab",
+                    "orange_wool_slab",
+                    "packed_ice_brick_slab",
+                    "pink_concrete_slab",
+                    "pink_wool_slab",
+                    "polished_calcite_brick_slab",
+                    "polished_calcite_slab",
+                    "polished_cinnabar_double_slab",
+                    "polished_cinnabar_slab",
+                    "polished_sulfur_double_slab",
+                    "polished_sulfur_slab",
+                    "poplar_double_slab",
+                    "poplar_slab",
+                    "purple_concrete_slab",
+                    "purple_wool_slab",
+                    "red_concrete_slab",
+                    "red_wool_slab",
+                    "snow_brick_slab",
+                    "sulfur_brick_double_slab",
+                    "sulfur_brick_slab",
+                    "sulfur_double_slab",
+                    "sulfur_slab",
+                    "white_concrete_slab",
+                    "white_wool_slab",
+                    "yellow_concrete_slab",
+                    "yellow_wool_slab"
                 ],
                 "schema": {
                     "\"minecraft:vertical_half\"": {
@@ -3998,7 +4101,8 @@
             },
             {
                 "context": [
-                    "pointed_dripstone"
+                    "pointed_dripstone",
+                    "sulfur_spike"
                 ],
                 "schema": {
                     "\"dripstone_thickness\"": {
@@ -4164,7 +4268,8 @@
                     "redstone_torch",
                     "soul_torch",
                     "torch",
-                    "unlit_redstone_torch"
+                    "unlit_redstone_torch",
+                    "copper_torch"
                 ],
                 "schema": {
                     "\"torch_facing_direction\"": {
@@ -4773,6 +4878,389 @@
                             "23": "(待补充)",
                             "24": "(待补充)",
                             "25": "(待补充)"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "acacia_shelf",
+                    "bamboo_shelf",
+                    "birch_shelf",
+                    "cherry_shelf",
+                    "crimson_shelf",
+                    "dark_oak_shelf",
+                    "jungle_shelf",
+                    "mangrove_shelf",
+                    "oak_shelf",
+                    "pale_oak_shelf",
+                    "poplar_shelf",
+                    "spruce_shelf",
+                    "warped_shelf"
+                ],
+                "schema": {
+                    "\"minecraft:cardinal_direction\"": {
+                        "name": "门的朝向，门关闭时把手所在的方向",
+                        "type": "enum",
+                        "list": {
+                            "south": "[默认] 南",
+                            "west": "西",
+                            "north": "北",
+                            "east": "东"
+                        }
+                    },
+                    "\"powered_bit\"": {
+                        "name": "(待补充)",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 方块未被激活",
+                            "true": "方块被红石信号激活"
+                        }
+                    },
+                    "\"powered_shelf_type\"": {
+                        "name": "powered_shelf_type",
+                        "type": "enum",
+                        "list": {
+                            "0": "孤立",
+                            "1": "连接链的左侧",
+                            "2": "连接链的中间",
+                            "3": "连接链的右侧"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "black_concrete_stairs",
+                    "black_wool_stairs",
+                    "blue_concrete_stairs",
+                    "blue_wool_stairs",
+                    "brown_concrete_stairs",
+                    "brown_wool_stairs",
+                    "calcite_stairs",
+                    "cinnabar_brick_stairs",
+                    "cinnabar_stairs",
+                    "cyan_concrete_stairs",
+                    "cyan_wool_stairs",
+                    "gray_concrete_stairs",
+                    "gray_wool_stairs",
+                    "green_concrete_stairs",
+                    "green_wool_stairs",
+                    "light_blue_concrete_stairs",
+                    "light_blue_wool_stairs",
+                    "light_gray_concrete_stairs",
+                    "light_gray_wool_stairs",
+                    "lime_concrete_stairs",
+                    "lime_wool_stairs",
+                    "magenta_concrete_stairs",
+                    "magenta_wool_stairs",
+                    "orange_concrete_stairs",
+                    "orange_wool_stairs",
+                    "packed_ice_brick_stairs",
+                    "pink_concrete_stairs",
+                    "pink_wool_stairs",
+                    "polished_calcite_brick_stairs",
+                    "polished_calcite_stairs",
+                    "polished_cinnabar_stairs",
+                    "polished_sulfur_stairs",
+                    "poplar_stairs",
+                    "purple_concrete_stairs",
+                    "purple_wool_stairs",
+                    "red_concrete_stairs",
+                    "red_wool_stairs",
+                    "snow_brick_stairs",
+                    "sulfur_brick_stairs",
+                    "sulfur_stairs",
+                    "white_concrete_stairs",
+                    "white_wool_stairs",
+                    "yellow_concrete_stairs",
+                    "yellow_wool_stairs"
+                ],
+                "schema": {
+                    "\"minecraft:corner\"": {
+                        "name": "minecraft:corner",
+                        "type": "enum",
+                        "list": {
+                            "none": "直线楼梯",
+                            "inner_left": "内角楼梯，左高右低",
+                            "inner_right": "内角楼梯，右高左低",
+                            "outer_left": "外角楼梯，左高右低",
+                            "outer_right": "外角楼梯，右高左低"
+                        }
+                    },
+                    "\"upside_down_bit\"": {
+                        "name": "缺口是否向上",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 方块主要位于方块网格的下半部分",
+                            "true": "方块主要位于方块网格的上半部分"
+                        }
+                    },
+                    "\"weirdo_direction\"": {
+                        "name": "楼梯面朝",
+                        "type": "enum",
+                        "list": {
+                            "0": "[默认] 楼梯面朝西方",
+                            "1": "楼梯面朝东方",
+                            "2": "楼梯面朝北方",
+                            "3": "楼梯面朝南方"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "copper_bars",
+                    "exposed_copper_bars",
+                    "oxidized_copper_bars",
+                    "poplar_fence",
+                    "waxed_copper_bars",
+                    "waxed_exposed_copper_bars",
+                    "waxed_oxidized_copper_bars",
+                    "waxed_weathered_copper_bars",
+                    "weathered_copper_bars"
+                ],
+                "schema": {
+                    "\"minecraft:connection_east\"": {
+                        "name": "minecraft:connection_east",
+                        "type": "enum",
+                        "list": {
+                            "false": "不连向东方",
+                            "true": "连向东方"
+                        }
+                    },
+                    "\"minecraft:connection_north\"": {
+                        "name": "minecraft:connection_north",
+                        "type": "enum",
+                        "list": {
+                            "false": "不连向北方",
+                            "true": "连向北方"
+                        }
+                    },
+                    "\"minecraft:connection_south\"": {
+                        "name": "minecraft:connection_south",
+                        "type": "enum",
+                        "list": {
+                            "false": "不连向南方",
+                            "true": "连向南方"
+                        }
+                    },
+                    "\"minecraft:connection_west\"": {
+                        "name": "minecraft:connection_west",
+                        "type": "enum",
+                        "list": {
+                            "false": "不连向西方",
+                            "true": "连向西方"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "copper_chest",
+                    "copper_golem_statue",
+                    "exposed_copper_chest",
+                    "exposed_copper_golem_statue",
+                    "oxidized_copper_chest",
+                    "oxidized_copper_golem_statue",
+                    "waxed_copper_chest",
+                    "waxed_copper_golem_statue",
+                    "waxed_exposed_copper_chest",
+                    "waxed_exposed_copper_golem_statue",
+                    "waxed_oxidized_copper_chest",
+                    "waxed_oxidized_copper_golem_statue",
+                    "waxed_weathered_copper_chest",
+                    "waxed_weathered_copper_golem_statue",
+                    "weathered_copper_chest",
+                    "weathered_copper_golem_statue"
+                ],
+                "schema": {
+                    "\"minecraft:cardinal_direction\"": {
+                        "name": "门的朝向，门关闭时把手所在的方向",
+                        "type": "enum",
+                        "list": {
+                            "south": "[默认] 南",
+                            "west": "西",
+                            "north": "北",
+                            "east": "东"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "ice_crystal"
+                ],
+                "schema": {
+                    "\"minecraft:block_face\"": {
+                        "name": "附着和朝向",
+                        "type": "enum",
+                        "list": {
+                            "down": "方块附着在方块底面，朝向下方",
+                            "up": "[默认] 方块附着在方块顶面，朝向上方",
+                            "north": "方块附着在方块北面，朝向北方",
+                            "south": "方块附着在方块南面，朝向南方",
+                            "west": "方块附着在方块西面，朝向西方",
+                            "east": "方块附着在方块东面，朝向东方"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "icicle"
+                ],
+                "schema": {
+                    "\"attached_bit\"": {
+                        "name": "是否连接",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 没有连接在一起 ",
+                            "true": "连接在一起"
+                        }
+                    },
+                    "\"dripstone_thickness\"": {
+                        "name": "(待补充)",
+                        "type": "enum",
+                        "list": {
+                            "tip": "[默认]   滴水石锥的末梢，只有一段连接",
+                            "frustum": "  滴水石锥的末端部分，连接末梢",
+                            "middle": "  滴水石锥的中间部分，在长度超过三格的结构上被使用",
+                            "base": "  滴水石锥的基底部分，在长度达到三格的结构上被使用",
+                            "merge": "  滴水石锥的末梢，与另一个末梢连接形成石柱"
+                        }
+                    },
+                    "\"hanging\"": {
+                        "name": "是否悬挂在方块下方",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 此方块没有悬挂在方块下方",
+                            "true": "[默认] 此方块悬挂在方块下方"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "poplar_door"
+                ],
+                "schema": {
+                    "\"door_hinge_bit\"": {
+                        "name": "门轴在哪一侧，当为false时为左侧。储存在上半层的门中，对于下半层的门，该值正常情况下永远为false",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 左侧",
+                            "true": "右侧"
+                        }
+                    },
+                    "\"minecraft:cardinal_direction\"": {
+                        "name": "门的朝向，门关闭时把手所在的方向",
+                        "type": "enum",
+                        "list": {
+                            "south": "[默认] 南",
+                            "west": "西",
+                            "north": "北",
+                            "east": "东"
+                        }
+                    },
+                    "\"open_bit\"": {
+                        "name": "门是否已打开，当为true时已打开。储存在下半层的门中，对于上半层的门，该值正常情况下永远为false",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 打开",
+                            "true": "关闭"
+                        }
+                    },
+                    "\"upper_block_bit\"": {
+                        "name": "此方块是两格高方块组合的哪一部分",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 此方块是两格高方块组合的下半部分",
+                            "true": "[默认] 此方块是两格高方块组合的上半部分"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "poplar_fence_gate"
+                ],
+                "schema": {
+                    "\"in_wall_bit\"": {
+                        "name": "栅栏门是否嵌入墙内",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 栅栏门没有嵌入墙内，高度更高",
+                            "true": "栅栏门嵌入墙内，高度更低"
+                        }
+                    },
+                    "\"minecraft:cardinal_direction\"": {
+                        "name": "门的朝向，门关闭时把手所在的方向",
+                        "type": "enum",
+                        "list": {
+                            "south": "[默认] 南",
+                            "west": "西",
+                            "north": "北",
+                            "east": "东"
+                        }
+                    },
+                    "\"open_bit\"": {
+                        "name": "门是否已打开，当为true时已打开。储存在下半层的门中，对于上半层的门，该值正常情况下永远为false",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 打开",
+                            "true": "关闭"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "potent_sulfur"
+                ],
+                "schema": {
+                    "\"potent_sulfur_state\"": {
+                        "name": "potent_sulfur_state",
+                        "type": "enum",
+                        "list": {
+                            "dry": "上方没有水源",
+                            "wet": "上方有水源但不属于间歇泉",
+                            "dormant": "属于间歇泉且不在喷发",
+                            "erupting": "属于间歇泉且在喷发",
+                            "continuous": "所属的间歇泉持续喷发"
+                        }
+                    }
+                }
+            },
+            {
+                "context": [
+                    "straw_bed"
+                ],
+                "schema": {
+                    "\"head_piece_bit\"": {
+                        "name": "床的方向",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 此方块是床尾",
+                            "true": "此方块是床头"
+                        }
+                    },
+                    "\"minecraft:cardinal_direction\"": {
+                        "name": "门的朝向，门关闭时把手所在的方向",
+                        "type": "enum",
+                        "list": {
+                            "south": "[默认] 南",
+                            "west": "西",
+                            "north": "北",
+                            "east": "东"
+                        }
+                    },
+                    "\"occupied_bit\"": {
+                        "name": "是否被占用",
+                        "type": "enum",
+                        "list": {
+                            "false": "[默认] 床没有被占用，可以睡觉",
+                            "true": "床被生物占用"
                         }
                     }
                 }

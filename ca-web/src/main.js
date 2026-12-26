@@ -160,17 +160,24 @@ async function boot() {
   //      built main.js 顶层第 46391 行有 CA.Library.inner["default"] = {...} 赋值
   //      但 initLibrary 还会调 readJSON 读 JSON 文件。提供 shim 让它有数据。
   try {
-    const [def, basic, states, jsonSchema] = await Promise.all([
+    const [def, basic, states, jsonSchema, lib121] = await Promise.all([
       fetch('/ca-json/builtinLibrarys/default.json').then(r => r.json()).catch(() => null),
       fetch('/ca-json/builtinLibrarys/basicedu.json').then(r => r.json()).catch(() => null),
       fetch('/ca-json/builtinLibrarys/states.json').then(r => r.json()).catch(() => null),
-      fetch('/ca-json/builtinLibrarys/JSONSchema.json').then(r => r.text().then(t => JSON.parse(t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')))).catch(() => null)
+      fetch('/ca-json/builtinLibrarys/JSONSchema.json').then(r => r.text().then(t => JSON.parse(t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')))).catch(() => null),
+      fetch('/ca-json/builtinLibrarys/versions/1.21.json').then(r => r.json()).catch(() => null)
     ]);
     globalThis.__caJsonFiles = {
       'default.json': def,
+      'builtinLibrarys/default.json': def,
       'basicedu.json': basic,
+      'builtinLibrarys/basicedu.json': basic,
       'states.json': states,
-      'JSONSchema.json': jsonSchema
+      'builtinLibrarys/states.json': states,
+      'JSONSchema.json': jsonSchema,
+      'builtinLibrarys/JSONSchema.json': jsonSchema,
+      '1.21.json': lib121,
+      'builtinLibrarys/versions/1.21.json': lib121
     };
     console.log('[ca-web] preloaded builtin JSONs:', Object.keys(globalThis.__caJsonFiles));
   } catch (e) {

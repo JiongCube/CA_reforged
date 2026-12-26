@@ -8,6 +8,7 @@ import defaultLib from '../../../ca/modules/builtinLibrarys/default.json';
 import basiceduLib from '../../../ca/modules/builtinLibrarys/basicedu.json';
 import statesLib from '../../../ca/modules/builtinLibrarys/states.json';
 import jsonSchemaRaw from '../../../ca/modules/builtinLibrarys/JSONSchema.json?raw';
+import lib121 from '../../../ca/modules/builtinLibrarys/versions/1.21.json';
 
 function stripJsonComments(text) {
   // 去掉 // 单行注释和 /* */ 块注释（JSONC 简易处理）
@@ -22,7 +23,8 @@ globalThis.__caJsonFiles = {
   'builtinLibrarys/default.json': defaultLib,
   'builtinLibrarys/basicedu.json': basiceduLib,
   'builtinLibrarys/states.json': statesLib,
-  'builtinLibrarys/JSONSchema.json': jsonSchemaLib
+  'builtinLibrarys/JSONSchema.json': jsonSchemaLib,
+  'builtinLibrarys/versions/1.21.json': lib121
 };
 
 console.log('[ca-web] preloaded builtin libraries:',

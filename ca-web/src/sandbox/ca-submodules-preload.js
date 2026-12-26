@@ -8,11 +8,13 @@
 import CA_Library from '../../../ca/modules/CA.Library.js';
 import CA_IntelliSense from '../../../ca/modules/CA.IntelliSense.js';
 import CA_Assist from '../../../ca/modules/CA.Assist.js';
+import CA_AI from '../../../ca/modules/CA.AI.js';
 
 globalThis.__caPreloadedModules = {
   'CA.Library.js': CA_Library,
   'CA.IntelliSense.js': CA_IntelliSense,
-  'CA.Assist.js': CA_Assist
+  'CA.Assist.js': CA_Assist,
+  'CA.AI.js': CA_AI
 };
 
 console.log('[ca-web] preloaded CA submodules:', Object.keys(globalThis.__caPreloadedModules));

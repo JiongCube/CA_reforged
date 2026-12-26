@@ -930,6 +930,42 @@ export class LinearLayout extends ViewGroup {
   }
 }
 
+export class ScrollView extends ViewGroup {
+  constructor() {
+    super();
+    this.tagNameForView = 'ScrollView';
+    this._classDisplay = 'block';
+    this.el.style.display = 'block';
+    this.el.style.overflowY = 'auto';
+    this.el.style.overflowX = 'hidden';
+    this.el.style.minHeight = '0';
+  }
+  addView(child, index, params) {
+    const r = super.addView(child, index, params);
+    if (child && child.el) {
+      child.el.style.width = '100%';
+      child.el.style.boxSizing = 'border-box';
+    }
+    return r;
+  }
+  fullScroll(direction) {
+    this.el.scrollTop = this.el.scrollHeight;
+    return true;
+  }
+  smoothScrollTo(x, y) { this.el.scrollTop = y; return this; }
+  setFillViewport() { return this; }
+  setSmoothScrollingEnabled() { return this; }
+}
+
+export class HorizontalScrollView extends ScrollView {
+  constructor() {
+    super();
+    this.tagNameForView = 'HorizontalScrollView';
+    this.el.style.overflowY = 'hidden';
+    this.el.style.overflowX = 'auto';
+  }
+}
+
 export class TextView extends AndroidView {
   constructor() {
     super('span');
@@ -1241,6 +1277,8 @@ export function registerAndroidViews(R) {
   R('android.view.ViewGroup', ViewGroup);
   R('android.widget.FrameLayout', FrameLayout);
   R('android.widget.LinearLayout', LinearLayout);
+  R('android.widget.ScrollView', ScrollView);
+  R('android.widget.HorizontalScrollView', HorizontalScrollView);
   R('android.widget.TextView', TextView);
   R('android.widget.Button', Button);
   R('android.widget.EditText', EditText);

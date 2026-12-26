@@ -3,9 +3,107 @@
 	cache: {},
 	loadingStatus: null,
 	currentLoadingLibrary: null,
+	// —— 命令版本模式（多版本内置命令库） ——
+	versionPacks: null, // { "26.70": {...}, "1.21": {...} }，由 builtinData.js 注入
+	versionPackOrder: ["26.70", "1.21"],
+	versionMode: null, // 当前实际生效的版本库 id
+
+	/**
+	 * 把「命令版本模式」设置解析为具体的版本库 id。
+	 * auto：根据检测到的游戏版本自动选择；固定值：直接返回（不存在时回退 auto）。
+	 */
+	resolveVersionMode: function () {
+		var mode = (CA.settings && CA.settings.commandVersionMode) || "auto";
+		if (mode !== "auto" && this.versionPacks && this.versionPacks[mode]) return mode;
+		return this.pickVersionForGame(this.getGameVersionString());
+	},
+	getGameVersionString: function () {
+		try {
+			if (typeof getMinecraftVersion === "function") {
+				var v = getMinecraftVersion();
+				if (v !== undefined && v !== null) return String(v);
+			}
+		} catch (e) { /* 游戏版本获取失败时按最新版本处理 */ }
+		return "";
+	},
+	/**
+	 * 根据游戏版本号选择命令库：
+	 *   "1.21.x" / "1.21"            → 1.21 经典
+	 *   "26.x" / "1.26.x" / 更高版本  → 最新（26.70）
+	 * 无法识别时返回最新版本
+	 */
+	pickVersionForGame: function (v) {
+		// 版本号形式："1.21.132"、"1.26.60.4"（2026 起的年份版本）、"26.60"
+		var m = /^(\d+)\.(\d+)/.exec(String(v || "").trim());
+		if (m) {
+			var major = parseInt(m[1], 10), minor = parseInt(m[2], 10);
+			if (major === 1 && minor <= 21) return "1.21";
+			if (major === 1 && minor >= 26) return "26.70";
+			if (major >= 26) return "26.70";
+		}
+		return (this.versionPackOrder && this.versionPackOrder[0]) || "26.70";
+	},
+	getVersionPackMeta: function (id) {
+		var pack = this.versionPacks && this.versionPacks[id];
+		var info = (pack && pack.versionInfo) || {};
+		return {
+			id: id,
+			name: info.mcName || id,
+			shortName: info.shortName || "",
+			mode: info.mode || id,
+			description: info.description || "",
+			dataSource: info.dataSource || "",
+			updatedAt: info.updatedAt || ""
+		};
+	},
+	versionPackList: function () {
+		var r = [], i;
+		if (!this.versionPacks) return r;
+		for (i = 0; i < this.versionPackOrder.length; i++) {
+			if (this.versionPacks[this.versionPackOrder[i]]) {
+				r.push(this.getVersionPackMeta(this.versionPackOrder[i]));
+			}
+		}
+		return r;
+	},
+	versionPackInfo: function (id) {
+		var auto = !CA.settings || !CA.settings.commandVersionMode || CA.settings.commandVersionMode === "auto";
+		id = id || this.resolveVersionMode();
+		var meta = this.getVersionPackMeta(id);
+		meta.auto = auto;
+		meta.requested = (CA.settings && CA.settings.commandVersionMode) || "auto";
+		meta.gameVersion = this.getGameVersionString();
+		return meta;
+	},
+	/** 设置页/提示里显示的文本，如「自动 → 26.70 · 至深寒意」 */
+	versionModeName: function () {
+		var id = this.resolveVersionMode();
+		var meta = this.getVersionPackMeta(id);
+		var auto = !CA.settings || !CA.settings.commandVersionMode || CA.settings.commandVersionMode === "auto";
+		var label = id + (meta.shortName ? " · " + meta.shortName : "");
+		return auto ? "自动 → " + label : label;
+	},
+	/**
+	 * 按当前设置把 inner["default"] 指向对应版本库。
+	 * 切换版本时同时清除库缓存，避免继续读到旧版本的解析结果。
+	 * @returns {string} 实际生效的版本库 id
+	 */
+	applyVersionMode: function () {
+		var id = this.resolveVersionMode();
+		if (this.versionPacks && this.versionPacks[id]) {
+			if (this.inner["default"] !== this.versionPacks[id]) {
+				this.inner["default"] = this.versionPacks[id];
+				delete this.cache["default"];
+			}
+		}
+		this.versionMode = id;
+		return id;
+	},
 	initLibrary: function (callback) {
 		var info, flag = true, t, t2, lib;
 		if (this.loadingStatus) return false;
+		// 每次初始化前先应用当前的命令版本模式（首次启动 / 切换版本后都会走这里）
+		this.applyVersionMode();
 		// 确保设置存在（兼容全新安装）
 		if (!CA.settings.enabledLibrarys) {
 			CA.settings.enabledLibrarys = this.recommended || ["default"];
