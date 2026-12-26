@@ -1,0 +1,58 @@
+{
+    "id": "entitySlot",
+    "type": "normal",
+    "content": [
+        {
+            "name": "slot.armor",
+            "description": "马铠槽"
+        },
+        {
+            "name": "slot.armor.body",
+            "description": "身体装备栏位"
+        },
+        {
+            "name": "slot.armor.chest",
+            "description": "胸甲"
+        },
+        {
+            "name": "slot.armor.feet",
+            "description": "靴子"
+        },
+        {
+            "name": "slot.armor.head",
+            "description": "头盔"
+        },
+        {
+            "name": "slot.armor.legs",
+            "description": "护腿"
+        },
+        {
+            "name": "slot.chest",
+            "description": "箱子栏位"
+        },
+        {
+            "name": "slot.enderchest",
+            "description": "玩家末影箱物品栏"
+        },
+        {
+            "name": "slot.hotbar",
+            "description": "快捷栏"
+        },
+        {
+            "name": "slot.inventory",
+            "description": "物品栏"
+        },
+        {
+            "name": "slot.saddle",
+            "description": "马鞍槽位"
+        },
+        {
+            "name": "slot.weapon.mainhand",
+            "description": "惯用手栏位"
+        },
+        {
+            "name": "slot.weapon.offhand",
+            "description": "副手"
+        }
+    ]
+}

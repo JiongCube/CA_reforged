@@ -1,0 +1,50 @@
+{
+    "id": "inputPermission",
+    "type": "normal",
+    "content": [
+        {
+            "name": "camera",
+            "description": "转动相机视角"
+        },
+        {
+            "name": "dismount",
+            "description": "停止骑乘"
+        },
+        {
+            "name": "jump",
+            "description": "跳跃和向上飞行"
+        },
+        {
+            "name": "lateral_movement",
+            "description": "水平移动"
+        },
+        {
+            "name": "mount",
+            "description": "骑乘"
+        },
+        {
+            "name": "move_backward",
+            "description": "向后移动"
+        },
+        {
+            "name": "move_forward",
+            "description": "向前移动"
+        },
+        {
+            "name": "move_left",
+            "description": "向左移动"
+        },
+        {
+            "name": "move_right",
+            "description": "向右移动"
+        },
+        {
+            "name": "movement",
+            "description": "水平移动、潜行、跳跃和飞行"
+        },
+        {
+            "name": "sneak",
+            "description": "潜行和向下飞行"
+        }
+    ]
+}

@@ -1,0 +1,326 @@
+{
+  "chVersion": "1.26.70.26",
+  "updatedAt": "2026-12-26",
+  "stats": {
+    "enumsAdded": [
+      {
+        "name": "item",
+        "before": 1555,
+        "after": 1688,
+        "added": 133
+      },
+      {
+        "name": "effect",
+        "before": 37,
+        "after": 38,
+        "added": 1
+      },
+      {
+        "name": "enchant",
+        "before": 42,
+        "after": 42,
+        "added": 0
+      },
+      {
+        "name": "fog",
+        "before": 79,
+        "after": 81,
+        "added": 2
+      },
+      {
+        "name": "biome",
+        "before": 87,
+        "after": 89,
+        "added": 2
+      },
+      {
+        "name": "entitySlot",
+        "before": 14,
+        "after": 14,
+        "added": 0
+      },
+      {
+        "name": "damageCause",
+        "before": 37,
+        "after": 37,
+        "added": 0
+      },
+      {
+        "name": "entityEvent",
+        "before": 490,
+        "after": 497,
+        "added": 7
+      },
+      {
+        "name": "entityFamily",
+        "before": 147,
+        "after": 170,
+        "added": 23
+      },
+      {
+        "name": "inputPermission",
+        "before": 11,
+        "after": 11,
+        "added": 0
+      },
+      {
+        "name": "cameraPreset",
+        "before": 6,
+        "after": 6,
+        "added": 0
+      },
+      {
+        "name": "cameraEasing",
+        "before": 32,
+        "after": 32,
+        "added": 0
+      },
+      {
+        "name": "hudElement",
+        "before": 14,
+        "after": 14,
+        "added": 0
+      },
+      {
+        "name": "animation",
+        "before": 711,
+        "after": 717,
+        "added": 6
+      },
+      {
+        "name": "animationController",
+        "before": 191,
+        "after": 192,
+        "added": 1
+      },
+      {
+        "name": "particleEmitter",
+        "before": 186,
+        "after": 191,
+        "added": 5
+      },
+      {
+        "name": "feature",
+        "before": 272,
+        "after": 314,
+        "added": 42
+      },
+      {
+        "name": "featureRule",
+        "before": 167,
+        "after": 196,
+        "added": 29
+      },
+      {
+        "name": "recipe",
+        "before": 3004,
+        "after": 4166,
+        "added": 1162
+      },
+      {
+        "name": "sound",
+        "before": 1850,
+        "after": 2136,
+        "added": 286
+      },
+      {
+        "name": "lootTable",
+        "before": 207,
+        "after": 338,
+        "added": 131
+      },
+      {
+        "name": "controlScheme",
+        "before": 0,
+        "after": 5,
+        "added": 5
+      },
+      {
+        "name": "music",
+        "before": 0,
+        "after": 68,
+        "added": 68
+      },
+      {
+        "name": "block",
+        "before": 1223,
+        "after": 1337,
+        "added": 114
+      },
+      {
+        "name": "entity",
+        "before": 273,
+        "after": 279,
+        "added": 6
+      },
+      {
+        "name": "gamerule_bool",
+        "before": 33,
+        "after": 34,
+        "added": 1
+      },
+      {
+        "name": "gamerule_int",
+        "before": 5,
+        "after": 5,
+        "added": 0
+      },
+      {
+        "name": "location",
+        "before": 32,
+        "after": 76,
+        "added": 44
+      }
+    ],
+    "enumsRemoved": [],
+    "commandsAdded": [
+      "packstack",
+      "party",
+      "permission"
+    ],
+    "commandsUpdated": {
+      "camera": {
+        "added": 7,
+        "total": 41,
+        "patterns": [
+          "camera_attach_to_entity",
+          "camera_detach_from_entity",
+          "camera_fov_clear",
+          "camera_fov_set",
+          "camera_play_spline",
+          "camera_set_2",
+          "camera_set_ease_2"
+        ]
+      },
+      "gamerule": {
+        "added": 1,
+        "total": 3,
+        "patterns": [
+          "gamerule_playerwaypoints"
+        ]
+      },
+      "scoreboard": {
+        "added": 1,
+        "total": 11,
+        "patterns": [
+          "scoreboard_objectives_add_dummy"
+        ]
+      },
+      "teleport": {
+        "added": 3,
+        "total": 10,
+        "patterns": [
+          "teleport_facing",
+          "teleport_form8",
+          "teleport_9"
+        ]
+      },
+      "tickingarea": {
+        "added": 1,
+        "total": 8,
+        "patterns": [
+          "tickingarea_list_all_dimensions"
+        ]
+      },
+      "time": {
+        "added": 9,
+        "total": 12,
+        "patterns": [
+          "time_of_add",
+          "time_of_pause",
+          "time_of_query_time",
+          "time_of_resume",
+          "time_of_set",
+          "time_7",
+          "time_pause",
+          "time_resume",
+          "time_12"
+        ]
+      }
+    },
+    "patternTotal": 280
+  },
+  "commands": [
+    "?",
+    "aimassist",
+    "alwaysday",
+    "camera",
+    "camerashake",
+    "clear",
+    "clearspawnpoint",
+    "clone",
+    "connect",
+    "controlscheme",
+    "damage",
+    "daylock",
+    "deop",
+    "dialogue",
+    "difficulty",
+    "effect",
+    "enchant",
+    "event",
+    "execute",
+    "fill",
+    "fog",
+    "function",
+    "gamemode",
+    "gamerule",
+    "gametest",
+    "give",
+    "help",
+    "hud",
+    "inputpermission",
+    "kick",
+    "kill",
+    "list",
+    "locate",
+    "loot",
+    "me",
+    "mobevent",
+    "msg",
+    "music",
+    "op",
+    "ops",
+    "packstack",
+    "particle",
+    "party",
+    "permission",
+    "place",
+    "playanimation",
+    "playsound",
+    "recipe",
+    "reload",
+    "replaceitem",
+    "ride",
+    "say",
+    "schedule",
+    "scoreboard",
+    "script",
+    "scriptevent",
+    "setblock",
+    "setmaxplayers",
+    "setworldspawn",
+    "spawnpoint",
+    "spreadplayers",
+    "stopsound",
+    "structure",
+    "summon",
+    "tag",
+    "teleport",
+    "tell",
+    "tellraw",
+    "testfor",
+    "testforblock",
+    "testforblocks",
+    "tickingarea",
+    "time",
+    "title",
+    "titleraw",
+    "toggledownfall",
+    "tp",
+    "w",
+    "weather",
+    "wsserver",
+    "xp"
+  ]
+}

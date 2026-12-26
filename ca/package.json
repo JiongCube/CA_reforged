@@ -3,5 +3,12 @@
     "@babel/cli": "^7.28.3",
     "@babel/core": "^7.28.3",
     "@babel/preset-env": "^7.28.3"
-  }
+  },
+  "scripts": {
+    "test": "node --test tools/tests/*.test.mjs",
+    "test:library": "node tools/validate-library.mjs",
+    "library:build": "node tools/build-library-26.mjs && node tools/build-states-26.mjs",
+    "test:all": "node --test tools/tests/*.test.mjs && node tools/validate-library.mjs"
+  },
+  "description": "命令助手 Reforged 核心脚本（Rhino）"
 }

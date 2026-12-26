@@ -1,0 +1,62 @@
+{
+    "id": "hudElement",
+    "type": "normal",
+    "content": [
+        {
+            "name": "air_bubbles",
+            "description": "氧气值"
+        },
+        {
+            "name": "all",
+            "description": "所有的HUD"
+        },
+        {
+            "name": "armor",
+            "description": "护甲值"
+        },
+        {
+            "name": "crosshair",
+            "description": "屏幕上的十字准星"
+        },
+        {
+            "name": "health",
+            "description": "生命值"
+        },
+        {
+            "name": "horse_health",
+            "description": "骑乘时坐骑的生命值"
+        },
+        {
+            "name": "hotbar",
+            "description": "快捷栏"
+        },
+        {
+            "name": "hunger",
+            "description": "饥饿值"
+        },
+        {
+            "name": "item_text",
+            "description": "物品文本"
+        },
+        {
+            "name": "paperdoll",
+            "description": "纸娃娃"
+        },
+        {
+            "name": "progress_bar",
+            "description": "经验条"
+        },
+        {
+            "name": "status_effects",
+            "description": "状态效果图标"
+        },
+        {
+            "name": "tooltips",
+            "description": "提示框"
+        },
+        {
+            "name": "touch_controls",
+            "description": "触控按键"
+        }
+    ]
+}
